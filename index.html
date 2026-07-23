@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HKinfoverse.dev</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #020113;
+            color: #fcb700;
+        }
+
+        .header-row {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .top-right-image {
+            width: 100px;
+            height: auto;
+            display: block;
+            margin-right: 15px;
+        }
+
+        select, input, button {
+            background-color: #020113;
+            color: #fcb700;
+            padding: 5px;
+        }
+
+        input {
+            border: 1px solid #fcb700;
+            width: 300px;
+            margin-right: 5px;
+        }
+
+        button {
+            border: 1px solid #fcb700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-row">
+        <h1>HK infoverse</h1>
+        <img src="logo.png" alt="Logo" class="top-right-image">
+    </div>
+    <b>HKinfoverse.html</b>
+    <p>Our browser will be developed soon!</p>
+    <input type="text" id="searchInput" placeholder="Type a search term, URL, or anything" />
+    <button type="button" onclick="openSearch()">Go</button>
+    <br><br>
+    <select name="search_engine" onchange="navigateTo(this.value)">
+        <option value="">GOOGLE menu</option>
+        <option value="https://www.google.com">Google</option>
+        <option value="https://mail.google.com">Gmail</option>
+        <option value="https://gemini.google.com">Gemini</option>
+        <option value="https://www.google.com/maps">Google Maps</option>
+        <option value="https://www.google.com/drive/">Google Drive</option>
+        <option value="https://ai.google.com">Google AI</option>
+    </select>
+    <br>
+    <br>
+    <select name="search_engine" onchange="navigateTo(this.value)">
+        <option value="">Bing menu</option>
+        <option value="https://www.bing.com">Bing</option>
+        <option value="https://www.bing.com/maps">Bing Maps</option>
+        <option value="https://www.bing.com/images">Bing Images</option>
+        <option value="https://www.bing.com/videos">Bing Videos</option>
+    </select>
+    <br><br>
+    <select name="search_engine" onchange="navigateTo(this.value)">
+        <option value="">news menu</option>
+        <option value="https://news.google.com">Google News</option>
+        <option value="https://www.bing.com/news">Bing News</option>
+        <option value="https://www.polimernews.com">polimer news</option>
+        <option value="https://www.thehindu.com/news/">the hindu news</option>
+        <option value="https://www.ndtv.com/">ndtv news</option>
+        <option value="https://www.timesnownews.com/">times now news</option>
+        <option value="https://www.indiatoday.in/news">india today news</option>
+        </select>
+    <script>
+        function navigateTo(url) {
+            if (url) {
+                window.open(url, 'button');
+            }
+        }
+
+        function openSearch() {
+            const input = document.getElementById('searchInput').value.trim();
+            if (!input) {
+                return;
+            }
+
+            const urlPattern = /^https?:\/\//i;
+            const searchUrl = urlPattern.test(input)
+                ? input
+                : `https://www.bing.com/search?q=${encodeURIComponent(input)}`;
+
+            window.open(searchUrl, 'button');
+        }
+    </script>
+</body>
+</html>
